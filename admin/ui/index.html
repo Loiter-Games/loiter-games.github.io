@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loiter Games paneli</title>
+<link rel="stylesheet" href="/ui/panel.css">
+</head>
+<body>
+<header>
+  <strong>Loiter Games paneli</strong>
+  <span id="state" role="status"></span>
+  <button id="undo" disabled title="Ctrl+Z (yazı alanı dışındayken)">Geri al</button>
+  <button id="history">Yedekler</button>
+  <button id="eye" aria-pressed="true">Önizleme</button>
+  <button id="save" class="strong">Kaydet</button>
+  <button id="publish" class="go">Yayınla</button>
+</header>
+<nav id="tabs"></nav>
+<main id="form" tabindex="-1"></main>
+<aside id="side">
+  <div class="sizes"><button data-w="" aria-pressed="true">Bilgisayar</button><button data-w="390" aria-pressed="false">Telefon</button><a href="/site/" target="_blank">Yeni sekmede aç</a></div>
+  <div id="frame"><iframe src="/site/" title="Önizleme"></iframe></div>
+</aside>
+<div id="toast" role="alert"></div>
+<dialog id="dlg"></dialog>
+<script src="/ui/panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+admin/.venv/
+admin/backups/
+__pycache__/
+*.tmp

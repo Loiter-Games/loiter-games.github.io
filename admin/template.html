@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+{% set L = d.meta.defaultLang %}
+{% macro tile(m, cls='') %}
+<{{ 'a' if m.kind == 'link' else 'button' }} class="tile {{ cls }}" {% if m.kind == 'link' %}href="{{ m.full }}" target="_blank" rel="noopener"{% else %}type="button" data-kind="{{ m.kind }}" data-full="{{ m.full }}"{% endif %} data-cap-tr="{{ m.tr }}" data-cap-en="{{ m.en }}" aria-label="{{ m[L] or 'Medya' }}">
+  {% if m.cover %}
+  <img src="{{ m.cover }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  {% elif m.kind == 'video' %}
+  <video src="{{ m.full }}#t=0.5" preload="metadata" muted playsinline tabindex="-1"></video>
+  {% endif %}
+  {% if m.kind != 'image' %}<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>{% endif %}
+</{{ 'a' if m.kind == 'link' else 'button' }}>
+{% endmacro %}
+<html lang="{{ L }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ d.meta.title[L] or d.meta.title.tr }}</title>
+<meta name="description" content="{{ d.meta.description[L] or d.meta.description.tr }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Loiter Games">
+<meta property="og:title" content="{{ d.meta.title[L] or d.meta.title.tr }}">
+<meta property="og:description" content="{{ d.meta.description[L] or d.meta.description.tr }}">
+<meta name="twitter:card" content="summary_large_image">
+{% if d.meta.url %}
+<link rel="canonical" href="{{ d.meta.url }}">
+<meta property="og:url" content="{{ d.meta.url }}">
+{% if d.meta.shareImage %}<meta property="og:image" content="{{ d.meta.url.rstrip('/') }}/{{ asset(d.meta.shareImage) }}">{% endif %}
+{% endif %}
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v={{ v }}">
+<style>:root{--accent:{{ color(d.theme.accent, '#f28c2e') }};--ink:{{ color(d.theme.ink, '#202020') }};--paper:{{ color(d.theme.paper, '#ffffff') }}}</style>
+<script>
+(function(r){var l;try{l=localStorage.getItem('loiter-lang')}catch(e){}if(l!=='tr'&&l!=='en')l={% if d.meta.autoLang %}/^tr/i.test(navigator.language)?'tr':'en'{% else %}'{{ 'en' if L == 'en' else 'tr' }}'{% endif %};r.lang=l})(document.documentElement);
+</script>
+</head>
+<body data-title-tr="{{ d.meta.title.tr }}" data-title-en="{{ d.meta.title.en or d.meta.title.tr }}">
+<header class="top" id="top">
+  <a class="home" href="#top" aria-label="Loiter Games"><svg viewBox="215 410 189 189" aria-hidden="true"><path d="M377.49 503.81A68 68 0 1 1 298.86 437.84"/><circle cx="353.21" cy="452.91" r="24"/></svg></a>
+  <nav>
+    {% for s in sections %}<a href="#{{ s.id }}">{{ t(s.nav) }}</a>{% endfor %}
+  </nav>
+  <div class="lang" role="group" aria-label="Dil / Language">
+    <button type="button" data-set="tr" lang="tr" aria-label="Türkçe">TR</button><button type="button" data-set="en" lang="en" aria-label="English">EN</button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <h1>{{ logo }}</h1>
+  <div class="hero-foot">
+    <div class="intro">{{ paras(d.hero.intro) }}</div>
+    <ul class="index">
+      {% for p in games %}<li><a href="#{{ p.id }}" style="--c:{{ color(p.color, '#202020') }}">{{ t(p.title) }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% for s in sections %}
+{% if s.id == 'games' %}
+<div class="games" id="games">
+  {% for p in games %}
+  {% set media = p.media|selectattr('src')|list %}
+  {% set bg = color(p.color, '#202020') %}
+  <article class="game {{ '' if media else 'bare' }}" id="{{ p.id }}" style="--bg:{{ bg }};--fg:{{ on(bg) }}">
+    <header>
+      <h2>{{ t(p.title) }}</h2>
+      <div class="tagline">{{ paras(p.tagline) }}</div>
+    </header>
+    {% if media %}
+    <div class="g-media">
+      {{ tile(media_view(media[0]), 'lead') }}
+      {% if media|length > 1 %}<div class="strip">{% for m in media[1:] %}{{ tile(media_view(m)) }}{% endfor %}</div>{% endif %}
+    </div>
+    {% endif %}
+    <div class="g-text">
+      <div class="g-sum">{{ paras(p.summary) }}</div>
+      <dl>
+        {% if p.status.tr or p.status.en %}<div><dt>{{ t(d.labels.status) }}</dt><dd>{{ t(p.status) }}</dd></div>{% endif %}
+        {% for f in p.facts %}<div><dt>{{ t(f.label) }}</dt><dd>{{ t(f.value) }}</dd></div>{% endfor %}
+      </dl>
+      {% if p.links %}<p class="g-links">{% for l in p.links if l.url %}<a class="btn" href="{{ href(l.url) }}" target="_blank" rel="noopener">{{ t(l.label) }}</a>{% endfor %}</p>{% endif %}
+      {% if p.highlights %}
+      <details><summary>{{ t(d.labels.details) }}</summary><ul>{% for x in p.highlights %}<li>{{ t(x) }}</li>{% endfor %}</ul></details>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+{% elif s.id == 'news' %}
+<section class="sec" id="news">
+  <h2>{{ t(s.title) }}</h2>
+  <ol class="news">
+    {% for x in news %}
+    <li>
+      <p class="when">{{ x.date }}</p>
+      <div><h3>{{ t(x.title) }}</h3>{{ paras(x.text) }}
+      {% set media = x.media|selectattr('src')|list %}
+      {% if media %}<div class="strip">{% for m in media %}{{ tile(media_view(m)) }}{% endfor %}</div>{% endif %}</div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+{% elif s.id == 'studio' %}
+<section class="sec studio" id="studio">
+  <h2>{{ t(s.title) }}</h2>
+  <div class="studio-text">{{ paras(d.studio.text) }}
+    {% if team %}
+    <ul class="team">
+      {% for x in team %}<li>{% if x.photo %}<img src="{{ asset(x.photo) }}" alt="" loading="lazy">{% endif %}<div><strong>{{ x.name }}</strong><span>{{ t(x.role) }}</span></div></li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</section>
+
+{% elif s.id == 'contact' %}
+<section class="contact" id="contact">
+  <h2>{{ t(d.contact.title) }}</h2>
+  <div>{{ paras(d.contact.text) }}
+    <ul>{% for l in d.contact.links if l.url %}<li><span>{{ t(l.label) }}</span><a href="{{ href(l.url) }}"{% if l.url.startswith('http') %} target="_blank" rel="noopener"{% endif %}>{{ l.text }}</a></li>{% endfor %}</ul>
+  </div>
+</section>
+{% endif %}
+{% endfor %}
+</main>
+
+<footer>{{ t(d.footer.text) }}</footer>
+
+<dialog class="lb" aria-label="Medya / Media">
+  <div class="lb-stage"></div>
+  <p class="lb-cap" aria-live="polite"></p>
+  <button type="button" class="lb-x" aria-label="Kapat / Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" class="lb-p" aria-label="Önceki / Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="lb-n" aria-label="Sonraki / Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</dialog>
+<script src="assets/site.js?v={{ v }}"></script>
+</body>
+</html>

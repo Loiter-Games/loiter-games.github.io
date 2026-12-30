@@ -1,0 +1,550 @@
+{
+  "meta": {
+    "title": {
+      "tr": "Loiter Games | Bağımsız oyun stüdyosu",
+      "en": "Loiter Games | Indie game studio"
+    },
+    "description": {
+      "tr": "Loiter Games bağımsız bir oyun stüdyosu. Princess, Araba Yıkama Simülasyonu, Brawlkin ve Esports Team Manager üzerinde çalışıyoruz.",
+      "en": "Loiter Games is an indie game studio working on Princess, Car Wash Simulation, Brawlkin and Esports Team Manager."
+    },
+    "url": "https://canyilmaz52.github.io/LoiterGames/",
+    "shareImage": "images/paylasim.png",
+    "defaultLang": "tr",
+    "autoLang": true
+  },
+  "theme": {
+    "accent": "#f28c2e",
+    "ink": "#202020",
+    "paper": "#ffffff"
+  },
+  "hero": {
+    "intro": {
+      "tr": "Biraz takılmalık oyunlar yapıyoruz.",
+      "en": "We make games to hang around in."
+    }
+  },
+  "sections": [
+    {
+      "id": "games",
+      "visible": true,
+      "nav": {
+        "tr": "Oyunlar",
+        "en": "Games"
+      }
+    },
+    {
+      "id": "news",
+      "visible": true,
+      "nav": {
+        "tr": "Haberler",
+        "en": "News"
+      },
+      "title": {
+        "tr": "Haberler",
+        "en": "News"
+      }
+    },
+    {
+      "id": "studio",
+      "visible": true,
+      "nav": {
+        "tr": "Stüdyo",
+        "en": "Studio"
+      },
+      "title": {
+        "tr": "Stüdyo",
+        "en": "Studio"
+      }
+    },
+    {
+      "id": "contact",
+      "visible": true,
+      "nav": {
+        "tr": "İletişim",
+        "en": "Contact"
+      }
+    }
+  ],
+  "games": [
+    {
+      "id": "princess",
+      "visible": true,
+      "color": "#4b1d55",
+      "title": {
+        "tr": "Princess",
+        "en": "Princess"
+      },
+      "tagline": {
+        "tr": "Kötü Kraliçe anılarını kırıp krallığa saçtı. Hepsini tek tek geri topla.",
+        "en": "The Dark Queen shattered your memories across the kingdom. Go and get them back."
+      },
+      "status": {
+        "tr": "Geliştiriliyor",
+        "en": "In development"
+      },
+      "summary": {
+        "tr": "Pixel art bir metroidvania. Büyülü ormandan başlayıp kristal mağaralara, mahzene ve sonunda saraya kadar gidiyorsun. Bulduğun her anı parçası bir fotoğrafı biraz daha açıyor.\n\nHer bölgenin sonunda dövüş sırasında saldırılarını değiştiren bir boss bekliyor. Kötü Kraliçe ise sarayda.",
+        "en": "A pixel art metroidvania. You start in an enchanted forest and work your way through crystal caves and a crypt to the palace. Every memory shard you find uncovers a little more of a photograph.\n\nEach region ends with a boss that changes its attacks mid-fight. The Dark Queen is waiting in the palace."
+      },
+      "facts": [
+        {
+          "label": {
+            "tr": "Tür",
+            "en": "Genre"
+          },
+          "value": {
+            "tr": "2D metroidvania",
+            "en": "2D metroidvania"
+          }
+        },
+        {
+          "label": {
+            "tr": "Platform",
+            "en": "Platform"
+          },
+          "value": {
+            "tr": "PC",
+            "en": "PC"
+          }
+        },
+        {
+          "label": {
+            "tr": "Motor",
+            "en": "Engine"
+          },
+          "value": {
+            "tr": "Unity 6",
+            "en": "Unity 6"
+          }
+        }
+      ],
+      "highlights": [
+        {
+          "tr": "Çift zıplama, duvarda kayma ve duvardan zıplama",
+          "en": "Double jump, wall slide and wall jump"
+        },
+        {
+          "tr": "Sınırlı sayıda dash, checkpoint'lerde ve boss odalarında yenilenir",
+          "en": "Limited dash charges, refilled at checkpoints and boss rooms"
+        },
+        {
+          "tr": "Yönlü kılıç saldırısı ve parry",
+          "en": "Directional sword attacks and parry"
+        },
+        {
+          "tr": "Yerçekiminin ters döndüğü bölgeler",
+          "en": "Zones where gravity flips"
+        },
+        {
+          "tr": "Basınç plakaları ve taşınabilir nesnelerle bulmacalar",
+          "en": "Puzzles with pressure plates and objects you carry"
+        },
+        {
+          "tr": "Topladığın anıları gösteren günlük",
+          "en": "A journal that keeps the memories you collect"
+        },
+        {
+          "tr": "Birden fazla kayıt yuvası",
+          "en": "Multiple save slots"
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "images/princess-1.webp",
+          "poster": "",
+          "caption": {
+            "tr": "Ana menü",
+            "en": "Main menu"
+          }
+        },
+        {
+          "type": "image",
+          "src": "images/princess-6.webp",
+          "poster": "",
+          "caption": {
+            "tr": "Büyülü ormanın boss'u Rose Guardian",
+            "en": "Rose Guardian, boss of the enchanted forest"
+          }
+        },
+        {
+          "type": "image",
+          "src": "images/princess-7.webp",
+          "poster": "",
+          "caption": {
+            "tr": "Kristal mağarada ters yerçekimi",
+            "en": "Flipped gravity in the crystal caves"
+          }
+        },
+        {
+          "type": "image",
+          "src": "images/princess-2.webp",
+          "poster": "",
+          "caption": {
+            "tr": "Boss odasına giden yol",
+            "en": "The way to the boss room"
+          }
+        },
+        {
+          "type": "image",
+          "src": "images/princess-3.webp",
+          "poster": "",
+          "caption": {
+            "tr": "Büyülü orman",
+            "en": "The enchanted forest"
+          }
+        },
+        {
+          "type": "image",
+          "src": "images/princess-4.webp",
+          "poster": "",
+          "caption": {
+            "tr": "Uçan bir düşman",
+            "en": "A flying enemy"
+          }
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "car-wash",
+      "visible": true,
+      "color": "#17608f",
+      "title": {
+        "tr": "Araba Yıkama Simülasyonu",
+        "en": "Car Wash Simulation"
+      },
+      "tagline": {
+        "tr": "Bir kova, bir sünger ve epey kirli bir araba.",
+        "en": "A bucket, a sponge and one very dirty car."
+      },
+      "status": {
+        "tr": "Geliştiriliyor",
+        "en": "In development"
+      },
+      "summary": {
+        "tr": "Fakir bir mahallede elinde kova ve süngerle başlıyorsun. Para kazandıkça hortum alıyor, kendi dükkanını açıyor, otomatik yıkama makinelerine kadar çıkıyorsun.\n\nKir gerçekten aracın üstünde birikiyor: hızlı gidersen daha çok kirleniyor, yıkarken nereyi ovarsan orası temizleniyor.",
+        "en": "You start in a poor neighborhood with a bucket and a sponge. Earn money, buy a hose, open your own shop and work your way up to automatic wash machines.\n\nDirt really builds up on the car: drive faster and it gets dirtier, and only the spots you scrub come clean."
+      },
+      "facts": [
+        {
+          "label": {
+            "tr": "Tür",
+            "en": "Genre"
+          },
+          "value": {
+            "tr": "Low-poly 3D simülasyon",
+            "en": "Low-poly 3D simulation"
+          }
+        },
+        {
+          "label": {
+            "tr": "Platform",
+            "en": "Platform"
+          },
+          "value": {
+            "tr": "PC",
+            "en": "PC"
+          }
+        },
+        {
+          "label": {
+            "tr": "Motor",
+            "en": "Engine"
+          },
+          "value": {
+            "tr": "Unity",
+            "en": "Unity"
+          }
+        }
+      ],
+      "highlights": [
+        {
+          "tr": "Süngeri hareket ettirme hızına göre temizleme",
+          "en": "Cleaning that responds to how fast you scrub"
+        },
+        {
+          "tr": "Hıza bağlı kirlenme ve su efektleri",
+          "en": "Dirt and water effects that depend on speed"
+        },
+        {
+          "tr": "Köpük katmanı ve basınçlı yıkama",
+          "en": "Foam and pressure washing"
+        },
+        {
+          "tr": "Sürülebilen araçlar",
+          "en": "Cars you can drive"
+        },
+        {
+          "tr": "Garajda araç kaplaması seçme",
+          "en": "Pick a new wrap for the car in the garage"
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "images/carwash-5.webp",
+          "poster": "",
+          "caption": {
+            "tr": "Garajda kaplama kataloğu",
+            "en": "The wrap catalog in the garage"
+          }
+        },
+        {
+          "type": "video",
+          "src": "https://drive.google.com/file/d/1C3eIg3MGQMid6v3RbBlvzt2A2D4Xwtu2/view",
+          "poster": "images/carwash-video-2.webp",
+          "caption": {
+            "tr": "Kaplama videosu",
+            "en": "Car wrap video"
+          }
+        },
+        {
+          "type": "video",
+          "src": "https://drive.google.com/file/d/1axmxeb9HJUu42rv4mJWCkgm3y8N8jzcl/view",
+          "poster": "images/carwash-video-1.webp",
+          "caption": {
+            "tr": "Oynanış videosu",
+            "en": "Gameplay video"
+          }
+        },
+        {
+          "type": "image",
+          "src": "images/carwash-1.webp",
+          "poster": "",
+          "caption": {
+            "tr": "Yıkama garajı",
+            "en": "The wash garage"
+          }
+        },
+        {
+          "type": "image",
+          "src": "images/carwash-2.webp",
+          "poster": "",
+          "caption": {
+            "tr": "Mahalle ve benzin istasyonu",
+            "en": "The neighborhood and gas station"
+          }
+        },
+        {
+          "type": "image",
+          "src": "images/carwash-4.webp",
+          "poster": "",
+          "caption": {
+            "tr": "Basınçlı yıkama tabancası",
+            "en": "Pressure washer"
+          }
+        },
+        {
+          "type": "image",
+          "src": "images/carwash-3.webp",
+          "poster": "",
+          "caption": {
+            "tr": "Malzeme dükkanı",
+            "en": "The supply shop"
+          }
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "brawlkin",
+      "visible": true,
+      "color": "#f28c2e",
+      "title": {
+        "tr": "Brawlkin",
+        "en": "Brawlkin"
+      },
+      "tagline": {
+        "tr": "Kartlarını seç, takımını kur, kavgayı izle.",
+        "en": "Pick your cards, build your team, watch the brawl."
+      },
+      "status": {
+        "tr": "Geliştiriliyor",
+        "en": "In development"
+      },
+      "summary": {
+        "tr": "Mobil için bir otomatik savaş oyunu. Her turda önüne gelen kartlardan takımını kuruyorsun, savaş başlayınca karakterler kendi başına dövüşüyor.\n\nAltı sınıfın her birinin kendine ait bir gücü var. Kazanmak doğru karışımı bulmaktan geçiyor.",
+        "en": "An auto battler for mobile. Each round you build your team from the cards you are dealt, and once the battle starts the characters fight on their own.\n\nEach of the six classes has its own power. Winning comes down to finding the right mix."
+      },
+      "facts": [
+        {
+          "label": {
+            "tr": "Tür",
+            "en": "Genre"
+          },
+          "value": {
+            "tr": "Draft otomatik savaş",
+            "en": "Draft auto battler"
+          }
+        },
+        {
+          "label": {
+            "tr": "Platform",
+            "en": "Platform"
+          },
+          "value": {
+            "tr": "iOS ve Android",
+            "en": "iOS and Android"
+          }
+        },
+        {
+          "label": {
+            "tr": "Motor",
+            "en": "Engine"
+          },
+          "value": {
+            "tr": "Unity 6",
+            "en": "Unity 6"
+          }
+        }
+      ],
+      "highlights": [
+        {
+          "tr": "Büyücü: belirli aralıklarla alan hasarı verir",
+          "en": "Mage: deals area damage every few hits"
+        },
+        {
+          "tr": "Tank: savaşa kalkanla başlar",
+          "en": "Tank: enters battle with a shield"
+        },
+        {
+          "tr": "Avcı: uzaktan vurdukça güçlenir",
+          "en": "Hunter: hits harder from a distance"
+        },
+        {
+          "tr": "Suikastçı: hedefinin yanına ışınlanır",
+          "en": "Assassin: teleports to its target"
+        },
+        {
+          "tr": "Destek: takım arkadaşlarını iyileştirir",
+          "en": "Support: heals teammates"
+        },
+        {
+          "tr": "Savaşçı: dövüştükçe öfkelenir",
+          "en": "Warrior: builds up rage in battle"
+        }
+      ],
+      "media": [],
+      "links": []
+    },
+    {
+      "id": "etm",
+      "visible": true,
+      "color": "#0f5a47",
+      "title": {
+        "tr": "Esports Team Manager",
+        "en": "Esports Team Manager"
+      },
+      "tagline": {
+        "tr": "Yeni yıldızın mahalledeki internet kafede oturuyor olabilir.",
+        "en": "Your next star might be sitting in the internet cafe down the street."
+      },
+      "status": {
+        "tr": "Geliştirmenin başında",
+        "en": "Early development"
+      },
+      "summary": {
+        "tr": "Kariyeri yarıda kalmış eski bir espor oyuncususun. Paran yok, takımın da yok. İnternet kafeleri gezip oyuncularla konuşuyor, onları ikna ediyor ve sıfırdan bir takım kuruyorsun.\n\nTablolardan ibaret bir menajerlik oyunu yapmıyoruz. Mahallede birinci şahıs kamerayla yürüyor, maç günü takımının arkasında duruyorsun.",
+        "en": "You are a former esports player whose career was cut short. No money, no team. You walk into internet cafes, talk to players, win them over and build a team from scratch.\n\nYou won't spend the game staring at tables. You walk the neighborhood in first person and stand behind your team on match day."
+      },
+      "facts": [
+        {
+          "label": {
+            "tr": "Tür",
+            "en": "Genre"
+          },
+          "value": {
+            "tr": "Birinci şahıs menajerlik simülasyonu",
+            "en": "First-person management sim"
+          }
+        },
+        {
+          "label": {
+            "tr": "Platform",
+            "en": "Platform"
+          },
+          "value": {
+            "tr": "PC",
+            "en": "PC"
+          }
+        },
+        {
+          "label": {
+            "tr": "Motor",
+            "en": "Engine"
+          },
+          "value": {
+            "tr": "Unity 6",
+            "en": "Unity 6"
+          }
+        }
+      ],
+      "highlights": [
+        {
+          "tr": "Diyalogla ikna: her cevap oyuncunun kararını etkiler",
+          "en": "Persuasion through dialogue: every answer sways the player"
+        },
+        {
+          "tr": "Lüksünden dökülenine farklı internet kafeler",
+          "en": "Internet cafes from fancy to falling apart"
+        },
+        {
+          "tr": "Satın alıp içini kendin döşediğin takım evleri",
+          "en": "Team houses you buy and furnish yourself"
+        },
+        {
+          "tr": "Gece gündüz döngüsü, antrenman ve oyuncu morali",
+          "en": "Day and night cycle, training and player morale"
+        }
+      ],
+      "media": [],
+      "links": []
+    }
+  ],
+  "news": [],
+  "studio": {
+    "text": {
+      "tr": "Loiter, bir yerde amaçsızca takılmak demek. Havacılıkta da bir noktanın etrafında daire çizip beklemenin adı. Logodaki turuncu nokta oradan geliyor.\n\nTürkiye'de küçük bir bağımsız stüdyoyuz. Oyunlarımızı Unity ile PC ve mobil için geliştiriyoruz.",
+      "en": "To loiter is to hang around with nowhere to be. In aviation it also means circling a point while you wait, which is where the orange dot in our logo comes from.\n\nWe are a small indie studio in Türkiye. We build our games in Unity for PC and mobile."
+    },
+    "team": []
+  },
+  "contact": {
+    "title": {
+      "tr": "Bize yaz",
+      "en": "Write to us"
+    },
+    "text": {
+      "tr": "Oyunlarla ilgili soruların, geri bildirimin ya da birlikte yapmak istediğin bir şey varsa haber ver.",
+      "en": "Questions about the games, feedback, or something you want to make together? Let us know."
+    },
+    "links": [
+      {
+        "label": {
+          "tr": "E-posta",
+          "en": "Email"
+        },
+        "text": "canyyilmaz552@gmail.com",
+        "url": "mailto:canyyilmaz552@gmail.com"
+      }
+    ]
+  },
+  "footer": {
+    "text": {
+      "tr": "© 2026 Loiter Games",
+      "en": ""
+    }
+  },
+  "labels": {
+    "status": {
+      "tr": "Durum",
+      "en": "Status"
+    },
+    "details": {
+      "tr": "Oyunda neler var",
+      "en": "What's in the game"
+    }
+  }
+}
