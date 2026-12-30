@@ -62,10 +62,13 @@
   {% for p in games %}
   {% set media = p.media|selectattr('src')|list %}
   {% set bg = color(p.color, '#202020') %}
-  <article class="game {{ '' if media else 'bare' }}" id="{{ p.id }}" style="--bg:{{ bg }};--fg:{{ on(bg) }}">
+  <article class="game{{ '' if media else ' bare' }}{{ ' shared' if p.partner and p.partner.photo }}" id="{{ p.id }}" style="--bg:{{ bg }};--fg:{{ on(bg) }}">
     <header>
       <h2>{{ t(p.title) }}</h2>
       <div class="tagline">{{ paras(p.tagline) }}</div>
+      {% if p.partner and p.partner.photo %}
+      <{{ 'a' if p.partner.url else 'div' }} class="partner"{% if p.partner.url %} href="{{ href(p.partner.url) }}" target="_blank" rel="noopener"{% endif %}><img src="{{ asset(p.partner.photo) }}" alt="{{ p.partner.name }}" loading="lazy"></{{ 'a' if p.partner.url else 'div' }}>
+      {% endif %}
     </header>
     {% if media %}
     <div class="g-media">

@@ -256,11 +256,12 @@ const linkList = arr => items(arr, { title: x => name(x.label), make: () => ({ l
 const TABS = [
   ['Oyunlar', 'games', () => [items(D.games, {
     title: x => name(x.title), add: 'Yeni oyun',
-    make: () => ({ id: rid(), visible: true, color: '#202020', title: bi(), tagline: bi(), status: bi(), summary: bi(), facts: [], highlights: [], media: [], links: [] }),
+    make: () => ({ id: rid(), visible: true, color: '#202020', title: bi(), tagline: bi(), status: bi(), summary: bi(), facts: [], highlights: [], media: [], links: [], partner: { name: '', photo: '', url: '' } }),
     body: x => [check(x, 'visible', 'Sitede göster'), both(x, 'title', 'Oyunun adı'), both(x, 'tagline', 'Tek cümlelik tanıtım'), color(x, 'color', 'Oyunun rengi (yazı rengi buna göre ayarlanır)'),
       both(x, 'status', 'Durum', 'örn. Geliştiriliyor'), both(x, 'summary', 'Açıklama'), field('Fotoğraf ve videolar', mediaList(x.media)),
       field('Bilgiler (tür, platform…)', items(x.facts, { title: f => [name(f.label), name(f.value)].filter(Boolean).join(': '), make: () => ({ label: bi(), value: bi() }), add: 'Bilgi ekle', body: f => [both(f, 'label', 'Etiket'), both(f, 'value', 'Değer')] })),
-      rows(x.highlights, 'Oyundaki özellikler', 'Madde ekle', true), field('Butonlar (Steam, Google Play, itch.io…)', linkList(x.links))]
+      rows(x.highlights, 'Oyundaki özellikler', 'Madde ekle', true), field('Butonlar (Steam, Google Play, itch.io…)', linkList(x.links)),
+      (x.partner ||= { name: '', photo: '', url: '' }, false), single(x.partner, 'photo', 'Ortak stüdyonun logosu (isteğe bağlı)', ['image']), text(x.partner, 'name', 'Ortak stüdyonun adı'), text(x.partner, 'url', 'Ortak stüdyonun linki', 'https://…')]
   })], 'Gizlediğin oyun sitede görünmez ama content/site.json içinde kalır; repo herkese açıksa orada okunabilir.'],
   ['Haberler', 'news', () => [items(D.news, { title: x => name(x.title), add: 'Yeni haber', make: () => ({ id: rid(), visible: true, date: new Date().toLocaleDateString('tr-TR'), title: bi(), text: bi(), media: [] }),
     body: x => [check(x, 'visible', 'Sitede göster'), text(x, 'date', 'Tarih'), both(x, 'title', 'Başlık'), both(x, 'text', 'Yazı'), field('Fotoğraf ve videolar', mediaList(x.media))] })], 'Geliştirme notları ve duyurular. Hiç haber yokken bölüm sitede ve menüde görünmez.'],

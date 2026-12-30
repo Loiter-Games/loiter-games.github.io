@@ -205,7 +205,12 @@
           }
         }
       ],
-      "links": []
+      "links": [],
+      "partner": {
+        "name": "",
+        "photo": "",
+        "url": ""
+      }
     },
     {
       "id": "car-wash",
@@ -346,7 +351,12 @@
           }
         }
       ],
-      "links": []
+      "links": [],
+      "partner": {
+        "name": "",
+        "photo": "",
+        "url": ""
+      }
     },
     {
       "id": "brawlkin",
@@ -365,10 +375,20 @@
         "en": "In development"
       },
       "summary": {
-        "tr": "Mobil için bir otomatik savaş oyunu. Her turda önüne gelen kartlardan takımını kuruyorsun, savaş başlayınca karakterler kendi başına dövüşüyor.\n\nAltı sınıfın her birinin kendine ait bir gücü var. Kazanmak doğru karışımı bulmaktan geçiyor.",
-        "en": "An auto battler for mobile. Each round you build your team from the cards you are dealt, and once the battle starts the characters fight on their own.\n\nEach of the six classes has its own power. Winning comes down to finding the right mix."
+        "tr": "Buddyco Games ile birlikte geliştirdiğimiz, mobil için bir otomatik savaş oyunu. Her turda önüne gelen kartlardan takımını kuruyorsun, savaş başlayınca karakterler kendi başına dövüşüyor.\n\nAltı sınıfın her birinin kendine ait bir gücü var. Kazanmak doğru karışımı bulmaktan geçiyor.",
+        "en": "An auto battler for mobile, made together with Buddyco Games. Each round you build your team from the cards you are dealt, and once the battle starts the characters fight on their own.\n\nEach of the six classes has its own power. Winning comes down to finding the right mix."
       },
       "facts": [
+        {
+          "label": {
+            "tr": "Geliştirici",
+            "en": "Developers"
+          },
+          "value": {
+            "tr": "Loiter Games ve Buddyco Games",
+            "en": "Loiter Games and Buddyco Games"
+          }
+        },
         {
           "label": {
             "tr": "Tür",
@@ -427,7 +447,12 @@
         }
       ],
       "media": [],
-      "links": []
+      "links": [],
+      "partner": {
+        "name": "Buddyco Games",
+        "photo": "images/buddyco-games.webp",
+        "url": ""
+      }
     },
     {
       "id": "etm",
@@ -500,7 +525,12 @@
         }
       ],
       "media": [],
-      "links": []
+      "links": [],
+      "partner": {
+        "name": "",
+        "photo": "",
+        "url": ""
+      }
     }
   ],
   "news": [],
