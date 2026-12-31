@@ -19,11 +19,11 @@
   const hero = $('.hero'), logo = $('.logo');
   new IntersectionObserver(([e]) => $('.top').classList.toggle('past', !e.isIntersecting), { rootMargin: '-64px 0px 0px' }).observe(logo);
 
-  // the "o" loiters: its dot circles once, then keeps facing the pointer
-  const orbit = $('.orbit', logo), REST = -50;
-  if (orbit && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+  // the "o" loiters: its dot circles once, then faces the pointer or rolls as the phone tilts
+  const orbits = document.querySelectorAll('.orbit'), REST = -50;
+  if (orbits.length && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
     let now = REST - 360, goal = REST, on = false;
-    const paint = () => orbit.setAttribute('transform', `rotate(${(now - REST).toFixed(2)} 309.5 505)`);
+    const paint = () => orbits.forEach(o => o.setAttribute('transform', `rotate(${(now - REST).toFixed(2)} 309.5 505)`));
     const step = () => {
       const gap = goal - now;
       now += Math.sign(gap) * Math.min(Math.abs(gap) * .07, 5);
@@ -41,7 +41,27 @@
       go(near(Math.atan2(e.clientY - r.top - (505 - 351) * k, e.clientX - r.left - (309.5 - 150) * k) * 180 / Math.PI));
     });
     hero.addEventListener('pointerleave', () => go(near(REST)));
-    logo.addEventListener('click', () => go(goal + 360));
+
+    // phones: the dot rolls towards the lower side, like a marble
+    let busy = performance.now() + 1800, live = false;
+    const tilt = e => {
+      if (e.beta === null || e.gamma === null) return;
+      live = true;
+      if (performance.now() < busy) return;
+      const b = e.beta * Math.PI / 180, g = e.gamma * Math.PI / 180;
+      const right = Math.cos(b) * Math.sin(g), down = Math.sin(b);       // gravity across the screen
+      if (Math.hypot(right, down) < .2) return;                          // lying flat, no lower side
+      const roll = Math.atan2(right, down) * 180 / Math.PI + (screen.orientation?.angle ?? window.orientation ?? 0);
+      const a = near(REST + roll * 2);
+      if (Math.abs(a - goal) > 1.5) go(a);                               // ignore hand tremor
+    };
+    const DOE = window.DeviceOrientationEvent, touch = matchMedia('(pointer:coarse)').matches;
+    if (touch && DOE) addEventListener('deviceorientation', tilt);
+    logo.addEventListener('click', () => {
+      busy = performance.now() + 1800;
+      go(goal + 360);
+      if (touch && !live) DOE?.requestPermission?.().catch(() => {});      // iPhone stays silent until a tap allows it
+    });
   }
 
   // viewer: images, Drive, YouTube and local video

@@ -36,7 +36,7 @@
 </head>
 <body data-title-tr="{{ d.meta.title.tr }}" data-title-en="{{ d.meta.title.en or d.meta.title.tr }}">
 <header class="top" id="top">
-  <a class="home" href="#top" aria-label="Loiter Games"><svg viewBox="215 410 189 189" aria-hidden="true"><path d="M377.49 503.81A68 68 0 1 1 298.86 437.84"/><circle cx="353.21" cy="452.91" r="24"/></svg></a>
+  <a class="home" href="#top" aria-label="Loiter Games"><svg viewBox="215 410 189 189" aria-hidden="true"><g class="orbit"><path d="M377.49 503.81A68 68 0 1 1 298.86 437.84"/><circle cx="353.21" cy="452.91" r="24"/></g></svg></a>
   <nav>
     {% for s in sections %}<a href="#{{ s.id }}">{{ t(s.nav) }}</a>{% endfor %}
   </nav>
